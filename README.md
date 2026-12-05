@@ -1,17 +1,25 @@
-# VisionAccess – AI-Powered Image Understanding & Accessibility Assistant
 
-VisionAccess is an AI-powered image understanding and accessibility application that transforms visual content into meaningful text descriptions and spoken audio. It combines BLIP image captioning with Google's Gemini multimodal AI to generate detailed, context-aware descriptions, helping make digital images more accessible, especially for visually impaired users.
+# VisionAccess – GenAI-Powered Image Understanding and Audio Description
+
+## Overview
+
+VisionAccess is a Generative AI-powered application developed to explore the use of AI in image understanding and processing.
+
+The application takes an image as input and uses a combination of BLIP and Google's Gemini multimodal model to generate meaningful information about the image. It produces short alternative text, detailed image descriptions, relevant tags and a descriptive filename.
+
+Additionally, it integrates Text-to-Speech functionality using gTTS to convert the generated descriptions into audio.
+
+Through this project, I explored how multiple AI models can be integrated into a single application to process visual information and generate both text and audio outputs.
 
 ## Features
 
-- **Image Captioning:** Generates an initial image caption using BLIP.
-- **Multimodal Image Analysis:** Uses Google Gemini to analyze the original image along with the BLIP-generated caption.
-- **Short Alt Text:** Creates concise, accessibility-friendly descriptions.
-- **Detailed Image Descriptions:** Generates richer descriptions of visible objects, activities, colors, and surroundings.
-- **Automatic Image Tagging:** Generates five relevant keywords for each image.
-- **Descriptive Filename Generation:** Suggests meaningful filenames based on image content.
-- **Text-to-Speech:** Converts both short and detailed descriptions into spoken audio using gTTS.
-- **Interactive User Interface:** Provides an easy-to-use Gradio interface for uploading images and viewing results.
+- **Image Captioning:** Uses the BLIP model to generate an initial caption for an uploaded image.
+- **AI-Powered Image Understanding:** Uses Google's Gemini multimodal model to analyze the original image along with the BLIP-generated caption.
+- **Alternative Text Generation:** Generates concise alt text describing the image.
+- **Detailed Image Description:** Produces a comprehensive explanation of the image content.
+- **Automatic Tag Generation:** Generates five relevant tags based on the image.
+- **Descriptive Filename Generation:** Suggests a meaningful filename based on the image content.
+- **Text-to-Speech Conversion:** Converts generated descriptions into audio using gTTS.
 
 ## Application Screenshots
 
@@ -23,107 +31,104 @@ VisionAccess is an AI-powered image understanding and accessibility application 
 
 ![Generated Image Descriptions](screenshots/generated-descriptions.png)
 
-### 3. Image Tags and Suggested Filename
+### 3. Tags and Audio Output
 
-![Image Metadata](screenshots/audio-and-metadata.png)
+![Image Metadata and Audio](screenshots/audio-and-metadata.png)
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Google Colab | Development environment |
-| Hugging Face Transformers | Pretrained model integration |
 | BLIP | Initial image caption generation |
+| Hugging Face Transformers | Loading and using the BLIP model |
 | Google Gemini API | Multimodal image analysis and description generation |
-| PyTorch | Deep learning framework |
+| PyTorch | Deep learning model execution |
 | Pillow (PIL) | Image processing |
-| Gradio | Interactive web interface |
-| gTTS | Text-to-speech conversion |
+| Gradio | Interactive application interface |
+| gTTS | Text-to-Speech conversion |
+| Google Colab | Development environment |
 
-## System Workflow
+## How It Works
 
-1. **Image Upload:** The user uploads an image through the Gradio interface.
-2. **Initial Captioning:** BLIP analyzes the image and generates a basic caption.
-3. **Multimodal Analysis:** The original image and BLIP caption are sent to Gemini for further analysis.
-4. **Description Generation:** Gemini generates short alt text and a detailed image description.
-5. **Metadata Generation:** Five relevant tags and a descriptive filename are generated.
-6. **Audio Generation:** gTTS converts both descriptions into spoken audio.
-7. **Result Display:** Gradio displays the captions, descriptions, metadata, and audio outputs.
+1. **Image Input:** The user uploads an image through the Gradio interface.
+2. **Initial Caption Generation:** BLIP analyzes the image and generates an initial caption.
+3. **Multimodal Analysis:** The original image and BLIP-generated caption are passed to Gemini for further analysis.
+4. **Metadata Generation:** Gemini generates:
+   - Short alternative text
+   - Detailed image description
+   - Five relevant tags
+   - Descriptive filename
+5. **Audio Generation:** gTTS converts the generated descriptions into audio.
+6. **Result Display:** The application displays the generated descriptions, tags, filename and audio outputs.
 
-### Architecture
+## Project Workflow
 
 ```text
-             Image Upload
+             Input Image
                   |
                   v
           BLIP Image Captioning
                   |
                   v
-       Original Image + BLIP Caption
+          Initial Image Caption
                   |
                   v
-        Gemini Multimodal Analysis
+         Gemini Multimodal Model
+          (Original Image +
+            BLIP Caption)
                   |
                   v
-          Metadata Generation
-          /        |         \
-         v         v          v
-     Short Alt  Detailed   Five Tags +
-       Text   Description  Filename
-         |         |
-         v         v
-          gTTS Audio
+         Generated Information
+                  |
+        -----------------------
+        |          |          |
+        v          v          v
+      Alt Text  Detailed    Tags &
+                Description Filename
+        |          |
+        v          v
+          Text-to-Speech
                   |
                   v
-          Gradio Interface
-                  |
-                  v
-          Display All Results
+             Audio Output
 ```
 
-## How to Run the Project
-
-This project is developed using Google Colab.
+## How to Run
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/PallaviShruthi/VisionAccess.git
+cd VisionAccess
 ```
 
-### 2. Open the Notebook
+### 2. Install Dependencies
 
-Open `VisionAccess.ipynb` in Google Colab.
-
-### 3. Install Dependencies
-
-Run the installation cell in the notebook:
-
-```python
-!pip install -q transformers torch torchvision pillow gradio gTTS "google-auth==2.49.0" "google-genai>=2.12.1,<3"
+```bash
+pip install transformers torch torchvision pillow gradio gTTS google-genai
 ```
 
-### 4. Configure Gemini API Key
+### 3. Configure Gemini API Key
 
-- Obtain an API key from Google AI Studio.
-- Open Google Colab Secrets.
-- Add a secret named `GEMINI_API_KEY`.
-- Enable notebook access to the secret.
+Obtain a Gemini API key and configure it securely.
 
-The notebook retrieves the key securely using:
+For Google Colab:
 
-```python
-from google.colab import userdata
+1. Open the Secrets panel.
+2. Add your Gemini API key.
+3. Set the secret name as `GEMINI_API_KEY`.
+4. Enable notebook access to the secret.
 
-api_key = userdata.get("GEMINI_API_KEY")
-```
+The notebook retrieves the API key securely instead of hardcoding it.
 
-**Important:** Never upload your API key or expose it in your source code.
+### 4. Run the Notebook
 
-### 5. Run the Notebook
+Open `VisionAccess.ipynb` in Google Colab and execute the cells in order.
 
-Execute the notebook cells in order, upload an image, and launch the Gradio interface.
+### 5. Upload an Image
+
+Upload an image through the Gradio interface to generate its descriptions, tags, filename and audio output.
 
 ## Project Structure
 
@@ -134,22 +139,49 @@ VisionAccess/
 ├── README.md
 │
 └── screenshots/
+    ├── .gitkeep
     ├── app-interface.png
-    ├── generated-descriptions.png
-    └── audio-and-metadata.png
+    ├── audio-and-metadata.png
+    └── generated-descriptions.png
 ```
 
-## Future Enhancements
+## Learning Outcomes
 
-- Allow users to download generated descriptions and metadata as JSON or text files.
-- Add image format and file-size validation.
-- Improve accessibility through further testing with diverse images.
-- Enhance description quality and handling of uncertain visual details.
+Through this project, I explored:
 
-## Project Objective
+- Working with pretrained image-captioning models.
+- Integrating Hugging Face Transformers with Python applications.
+- Understanding multimodal Generative AI.
+- Using the Gemini API for image analysis.
+- Writing prompts to generate structured AI responses.
+- Processing and validating AI-generated metadata.
+- Integrating Text-to-Speech functionality.
+- Building interactive applications using Gradio.
+- Managing API credentials securely using Colab Secrets.
 
-To improve image accessibility by combining computer vision, multimodal generative AI, and speech synthesis, making visual information easier to understand through both text and audio.
+## Limitations and Future Enhancements
+
+The current implementation has some limitations:
+
+- AI-generated descriptions may occasionally miss objects or contain inaccuracies.
+- The application requires an internet connection for Gemini API and gTTS.
+- API availability and usage limits may affect application execution.
+- The image-upload interface has not been formally tested for screen-reader accessibility.
+- Real-time camera-based image understanding is not currently supported.
+
+Possible future enhancements include:
+
+- Improving the accuracy of generated descriptions.
+- Adding multilingual audio output.
+- Implementing automatic audio playback.
+- Adding voice-based image selection and camera integration.
+- Improving screen-reader and keyboard accessibility.
+- Exploring offline image captioning and speech generation.
+
+## Objective
+
+The objective of VisionAccess is to gain practical experience with Generative AI, image understanding, multimodal models and speech generation by integrating multiple AI technologies into a single interactive application.
 
 ---
 
-**Developed using Python, BLIP, Google Gemini, and Gradio.**
+**Developed using Python, BLIP, Google Gemini, Hugging Face Transformers, Gradio and gTTS.**
